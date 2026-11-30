@@ -1,0 +1,7 @@
+node_modules/
+.npm-cache/
+.electron-cache/
+*.log
+
+# 个人文字和窗口位置，只保存在本机
+settings.json

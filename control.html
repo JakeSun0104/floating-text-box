@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>悬浮文本框 - 控制面板</title>
+<style>
+  :root { color-scheme: light dark; --bg: #f6f7f9; --card: #fff; --fg: #1d2129; --muted: #6b7280; --line: #e3e5e8; --accent: #2563eb; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #16181d; --card: #1f2229; --fg: #e8eaed; --muted: #9aa0a6; --line: #30343c; --accent: #5b8def; } }
+  body { margin: 0; padding: 16px; background: var(--bg); color: var(--fg); font: 14px/1.5 "Microsoft YaHei UI", "Segoe UI", sans-serif; }
+  h2 { font-size: 13px; color: var(--muted); font-weight: 600; margin: 16px 0 6px; }
+  h2:first-child { margin-top: 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  textarea { width: 100%; box-sizing: border-box; height: 200px; resize: vertical; font: inherit; padding: 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--card); color: inherit; }
+  .row { display: grid; grid-template-columns: 96px 1fr 48px; align-items: center; gap: 8px; margin: 6px 0; }
+  .row span:last-child { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+  input[type=range] { width: 100%; accent-color: var(--accent); }
+  button { font: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: inherit; cursor: pointer; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+  .note { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .keys { font-size: 12px; color: var(--muted); line-height: 1.9; }
+  kbd { font: 12px Consolas, monospace; padding: 1px 5px; border: 1px solid var(--line); border-radius: 4px; }
+</style>
+</head>
+<body>
+  <h2>显示的文字</h2>
+  <textarea id="text"></textarea>
+  <div class="buttons" style="margin-top:6px">
+    <button id="paste">用剪贴板内容替换</button>
+    <button id="clear">清空</button>
+  </div>
+
+  <h2>位置</h2>
+  <div class="buttons">
+    <button class="primary" id="lock"></button>
+  </div>
+  <div class="note" id="lock-note"></div>
+
+  <h2>外观</h2>
+  <div class="card">
+    <div class="row"><label>字号</label><input type="range" id="fontSize" min="12" max="48" step="1"><span></span></div>
+    <div class="row"><label>宽度</label><input type="range" id="boxWidth" min="200" max="1200" step="10"><span></span></div>
+    <div class="row"><label>最大高度</label><input type="range" id="maxHeight" min="80" max="1000" step="10"><span></span></div>
+    <div class="row"><label>背景不透明度</label><input type="range" id="opacity" min="0" max="1" step="0.05"><span></span></div>
+  </div>
+
+  <h2>快捷键</h2>
+  <div class="keys">
+    <kbd>Ctrl+Alt+L</kbd> 锁定/解锁位置　<kbd>Ctrl+Alt+H</kbd> 隐藏/显示<br>
+    <kbd>Ctrl+Alt+↑</kbd> <kbd>Ctrl+Alt+↓</kbd> 文字太长时上下翻页<br>
+    <kbd>Ctrl+Alt+Q</kbd> 退出（关闭这个窗口也会退出）
+  </div>
+  <script src="control.js"></script>
+</body>
+</html>

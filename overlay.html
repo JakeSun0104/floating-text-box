@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>悬浮文本框</title>
+<style>
+  html, body { margin: 0; overflow: hidden; background: transparent; font-family: "Microsoft YaHei UI", "Segoe UI", sans-serif; }
+  #box {
+    box-sizing: border-box; width: 100%; border-radius: 12px; color: #fff;
+    background: rgba(20, 22, 28, var(--bg, 0.85));
+  }
+  #grip {
+    height: 16px; border-radius: 12px 12px 0 0; cursor: move; -webkit-app-region: drag;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #grip::before { content: ''; width: 36px; height: 4px; border-radius: 2px; background: rgba(255,255,255,0.3); }
+  #box:hover #grip::before { background: rgba(255,255,255,0.6); }
+  body.locked #grip { display: none; }
+  #text {
+    padding: 4px 18px 14px; white-space: pre-wrap; word-break: break-word; line-height: 1.5;
+    overflow-y: auto; scrollbar-width: none;
+  }
+  body.locked #text { padding-top: 14px; }
+  #text::-webkit-scrollbar { display: none; }
+</style>
+</head>
+<body>
+  <div id="box">
+    <div id="grip" title="拖动移动位置"></div>
+    <div id="text"></div>
+  </div>
+  <script src="overlay.js"></script>
+</body>
+</html>
